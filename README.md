@@ -1,32 +1,87 @@
-# React + TypeScript + Vite
+# VIN Decoder
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React application for decoding vehicle VIN codes using the public NHTSA vPIC API.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Deployment link will be added after publishing the application.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- VIN code validation
+- Vehicle information decoding through the NHTSA API
+- Display of API messages and decoding errors
+- History of the three most recent VIN requests
+- Persistent history using localStorage
+- Repeated decoding from the history list
+- Searchable list of all NHTSA vehicle variables
+- Separate page with details for each variable
+- Loading, error, empty and not-found states
+- Responsive layout for screen widths from 420px to 1440px
+- Semantic HTML markup
 
-## Expanding the Oxlint configuration
+## Routes
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- `/` — VIN decoder and request history
+- `/variables` — list of available vehicle variables
+- `/variables/:variableId` — details of a specific variable
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Tech Stack
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
+- NHTSA vPIC API
+- localStorage
+
+## API
+
+The application uses the public NHTSA Vehicle Product Information Catalog API:
+
+- VIN decoding: `/vehicles/decodevin/{vin}?format=json`
+- Variables list: `/vehicles/getvehiclevariablelist?format=json`
+
+## Local Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/dezzilion/vin-decoder.git
+cd vin-decoder
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
+npm run dev
+
+Open the URL displayed in the terminal, usually:
+
+http://localhost:5173
+Production Build
+
+Create a production build:
+
+npm run build
+
+Preview the production build locally:
+
+npm run preview
+Code Quality
+
+Run the linter:
+
+npm run lint
+Example VIN Codes
+1FTFW1CT5DFC10312
+JN1AZ4EH7DM430111
+WDDGF3BB4DF968608
+WVGEK9BP3CD010788
+Author
+
+Developed by dezzilion.
+
